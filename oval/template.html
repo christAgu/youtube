@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oval — zero-proof botanicals</title>
+<meta name="description" content="Oval makes zero-proof botanical spirits: rosemary, pink grapefruit and wild juniper at 0.0% ABV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8ZfvRIkSQ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ahuQ2e8.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lime:#E4F76B;
+    --forest:#245C3E;
+    --tang:#FF8A3D;
+    --soft:#F4FBD0;
+    --ink:#1F3B2C;
+    --white:#FFFFFF;
+    --forest-12:rgba(36,92,62,.12);
+    --forest-24:rgba(36,92,62,.24);
+    --soft-94:rgba(244,251,208,.94);
+    --tang-20:rgba(255,138,61,.2);
+    --shadow:0 20px 50px -24px rgba(31,59,44,.35);
+    --ov-display:"Unbounded",system-ui,sans-serif;
+    --body:"Inter Tight",system-ui,sans-serif;
+    --gutter:clamp(16px,4vw,56px);
+    --section-y:clamp(80px,13vh,150px);
+    --radius:22px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{
+    background:var(--lime);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.55;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit}
+
+  /* ---------- shared atoms (used by every section) ---------- */
+  .ov-pill{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;cursor:pointer;
+    background:var(--forest);color:var(--soft);font-weight:600;font-size:15px;
+    padding:11px 20px;border-radius:999px;transition:background .25s,color .25s,transform .25s;
+  }
+  .ov-pill:hover{background:var(--tang);color:var(--ink);transform:translateY(-1px)}
+  .ov-pill--ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--forest-24)}
+  .ov-pill--ghost:hover{background:var(--forest);color:var(--soft)}
+  .ov-tag{
+    display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--forest);border:1.5px solid var(--forest-24);border-radius:999px;padding:6px 12px;
+  }
+  .ov-eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tang);margin:0 0 14px}
+  .ov-h2{
+    margin:0;font-family:var(--ov-display);font-weight:700;color:var(--forest);
+    font-size:clamp(30px,4.6vw,64px);line-height:1;letter-spacing:-.035em;
+  }
+  .ov-h2 em{font-style:normal;color:var(--tang)}
+  .ov-more{
+    display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;color:var(--forest);
+    border-bottom:2px solid var(--tang);padding-bottom:2px;transition:color .2s,gap .25s;
+  }
+  .ov-more span{color:var(--tang);font-size:20px;line-height:1}
+  .ov-more:hover{color:var(--tang);gap:12px}
+  /* line mask used by OV.lines() */
+  .ov-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  .ov-line-in{display:block;will-change:transform}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ---------- shared runtime: window.OV ---------- */
+(function(){
+  var OV = window.OV = {};
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ?motion=1 forces animation on; otherwise honour the OS setting.
+  OV.reduce = /[?&]motion=1\b/.test(location.search) ? false
+            : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!OV.reduce) document.documentElement.classList.add('ov-motion');
+
+  // One Lenis for the whole page, driven by the GSAP ticker.
+  OV.lenis = null;
+  if (!OV.reduce){
+    OV.lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    OV.lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ OV.lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  // Smooth in-page anchor links.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    var target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    if (OV.lenis) OV.lenis.scrollTo(target, { offset: -10 });
+    else target.scrollIntoView();
+  });
+
+  // Wrap each direct text line of el in a mask: el's children become .ov-line > .ov-line-in.
+  // Pass an element whose content is plain text / inline tags; lines are measured after fonts load.
+  OV.lines = function(el){
+    if (el._ovLines) return el._ovLines;
+    var html = el.innerHTML.trim();
+    var tokens = html.split(/(\s+)/);
+    el.innerHTML = tokens.map(function(t){ return /^\s+$/.test(t) ? ' ' : '<span class="ov-w" style="display:inline-block">' + t + '</span>'; }).join('');
+    var rows = [], top = null;
+    el.querySelectorAll('.ov-w').forEach(function(w){
+      if (w.offsetTop !== top){ rows.push([]); top = w.offsetTop; }
+      rows[rows.length - 1].push(w.innerHTML);
+    });
+    el.innerHTML = rows.map(function(r){ return '<span class="ov-line"><span class="ov-line-in">' + r.join(' ') + '</span></span>'; }).join('');
+    el._ovLines = el.querySelectorAll('.ov-line-in');
+    return el._ovLines;
+  };
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  if (document.fonts) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</head>
+<body>
+
+<!-- @include sections/01-hero.html -->
+<!-- @include sections/02-benefits.html -->
+<!-- @include sections/03-range.html -->
+<!-- @include sections/04-ritual.html -->
+<!-- @include sections/05-reviews.html -->
+<!-- @include sections/06-cta.html -->
+<!-- @include sections/07-footer.html -->
+
+</body>
+</html>
+

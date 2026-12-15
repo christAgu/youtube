@@ -1,0 +1,209 @@
+<!-- ============ 01 HERO: nav + intro + the dive through the zero ============ -->
+<style>
+  .oh-nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px var(--gutter);transition:background .35s,box-shadow .35s,padding .35s;
+  }
+  .oh-nav.is-scrolled{background:var(--soft-94);box-shadow:0 1px 0 var(--forest-12);padding-top:12px;padding-bottom:12px;backdrop-filter:blur(10px)}
+  .oh-logo{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-family:var(--ov-display);font-weight:800;font-size:22px;color:var(--forest);letter-spacing:-.02em;
+  }
+  .oh-logo-mark{width:18px;height:24px;border:5px solid var(--forest);border-radius:50%}
+  .oh-links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .oh-links a{text-decoration:none;font-weight:500;color:var(--ink);transition:color .2s}
+  .oh-links a:hover{color:var(--tang)}
+
+  .oh-intro{
+    padding:clamp(120px,18vh,180px) var(--gutter) clamp(28px,5vh,56px);
+    display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end;
+  }
+  .oh-intro h1{
+    margin:0;font-family:var(--ov-display);font-weight:700;color:var(--forest);
+    font-size:clamp(34px,6vw,86px);line-height:.98;letter-spacing:-.035em;
+  }
+  .oh-intro h1 em{font-style:normal;color:var(--tang)}
+  .oh-side{max-width:360px;justify-self:end}
+  .oh-side p{margin:0 0 18px}
+
+  /* the dive */
+  .od{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--soft)}
+  .od-photo{position:absolute;inset:0;overflow:hidden}
+  .od-photo img{width:100%;height:100%;object-fit:cover;object-position:32% 50%;transform-origin:50% 50%}
+  .od-color{position:absolute;inset:0;display:none;pointer-events:none}
+  .od-color svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .od-marks{position:absolute;inset:0;transform-origin:50% 50%}
+  .od-mark{position:absolute;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+  .od-mark--tl{top:90px;left:var(--gutter)}
+  .od-mark--tr{top:90px;right:var(--gutter);text-align:right}
+  .od-mark--bl{bottom:28px;left:var(--gutter)}
+  .od-mark--br{bottom:28px;right:var(--gutter);text-align:right}
+  .od-mark b{color:var(--tang);font-weight:600}
+  .od-copy{
+    position:absolute;right:var(--gutter);bottom:clamp(20px,7vh,72px);
+    width:min(460px,calc(100% - 2*var(--gutter)));
+    background:var(--soft-94);border-radius:var(--radius);padding:clamp(22px,3vw,36px);
+    box-shadow:var(--shadow);
+  }
+  .od-copy h2{
+    margin:0 0 16px;font-family:var(--ov-display);font-weight:800;color:var(--forest);
+    font-size:clamp(30px,3.6vw,50px);line-height:1;letter-spacing:-.035em;
+  }
+  .od-copy p.od-body{margin:0 0 20px}
+  html.ov-motion .od-color{display:block}
+
+  @media (max-width:860px){
+    .oh-links{display:none}
+    .oh-intro{grid-template-columns:1fr}
+    .oh-side{justify-self:start}
+    .od-photo img{object-position:36% 30%}
+    .od-copy{left:var(--gutter);right:var(--gutter);width:auto;bottom:16px}
+    .od-mark--tr,.od-mark--bl{display:none}
+  }
+  @media (max-width:420px){
+    .oh-nav .ov-pill{padding:10px 16px;font-size:14px}
+    .od-copy p.od-body{font-size:15.5px}
+  }
+</style>
+
+<header class="oh-nav">
+  <a class="oh-logo" href="#top"><span class="oh-logo-mark" aria-hidden="true"></span>Oval</a>
+  <ul class="oh-links">
+    <li><a href="#benefits">Why zero</a></li>
+    <li><a href="#range">The range</a></li>
+    <li><a href="#ritual">Ritual</a></li>
+    <li><a href="#stockists">Stockists</a></li>
+  </ul>
+  <a class="ov-pill" href="#range">Shop the range</a>
+</header>
+
+<section class="oh-intro" id="top">
+  <h1 class="oh-title">Everything the evening wants. <em>Nothing</em> it doesn't.</h1>
+  <div class="oh-side">
+    <p>Garden-grown botanical spirits, distilled for long dinners, early mornings and every hour between.</p>
+    <span class="ov-tag">0.0% ABV</span>
+  </div>
+</section>
+
+<section class="od" aria-label="Zero proof, full flavour">
+  <div class="od-photo">
+    <img src="assets/reveal.webp" alt="A pale botanical drink with a mint sprig in a coupe glass, set on a sunlit white wall beside rosemary bushes" width="1600" height="1066" loading="eager" fetchpriority="high">
+  </div>
+
+  <div class="od-color" aria-hidden="true">
+    <svg class="od-svg" preserveAspectRatio="none">
+      <path class="od-field" fill="#E4F76B" fill-rule="evenodd"/>
+      <path class="od-ring" fill="#245C3E" fill-rule="evenodd"/>
+    </svg>
+    <div class="od-marks">
+      <span class="od-mark od-mark--tl">N°<b>0</b> — the zero-proof edition</span>
+      <span class="od-mark od-mark--tr">Distilled in small batches</span>
+      <span class="od-mark od-mark--bl">Rosemary · Grapefruit · Juniper</span>
+      <span class="od-mark od-mark--br">Scroll to step inside ↓</span>
+    </div>
+  </div>
+
+  <div class="od-copy">
+    <p class="ov-eyebrow"><span class="ov-line"><span class="ov-line-in">Distilled, never diluted</span></span></p>
+    <h2>
+      <span class="ov-line"><span class="ov-line-in">Zero proof.</span></span>
+      <span class="ov-line"><span class="ov-line-in">Full flavour.</span></span>
+    </h2>
+    <p class="od-body">
+      <span class="ov-line"><span class="ov-line-in">Every bottle starts in the garden:</span></span>
+      <span class="ov-line"><span class="ov-line-in">rosemary, pink grapefruit and wild</span></span>
+      <span class="ov-line"><span class="ov-line-in">juniper, each distilled on its own</span></span>
+      <span class="ov-line"><span class="ov-line-in">for all the bite, none of the buzz.</span></span>
+    </p>
+    <span class="ov-line"><span class="ov-line-in"><a class="ov-more" href="#benefits">Find out more <span>+</span></a></span></span>
+  </div>
+</section>
+
+<script>
+(function () {
+  // nav background once the page moves
+  var nav = document.querySelector('.oh-nav');
+  function navState(){ nav.classList.toggle('is-scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', navState, { passive: true }); navState();
+
+  if (OV.reduce) return;
+
+  // intro headline rises in on load
+  var title = document.querySelector('.oh-title');
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+    var lines = OV.lines(title);
+    gsap.from(lines, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .1, delay: .15 });
+    gsap.from('.oh-side > *', { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .1, delay: .55 });
+  });
+
+  var dive = document.querySelector('.od');
+  var svg = dive.querySelector('.od-svg');
+  var field = svg.querySelector('.od-field');
+  var ring = svg.querySelector('.od-ring');
+  var colorLayer = dive.querySelector('.od-color');
+  var marks = dive.querySelector('.od-marks');
+  var photo = dive.querySelector('.od-photo img');
+  var copyLines = dive.querySelectorAll('.od-copy .ov-line-in');
+  var copyCard = dive.querySelector('.od-copy');
+
+  // Numeral geometry, measured from the stage.
+  var g = { W: 0, H: 0, cx: 0, cy: 0, orx: 0, ory: 0, irx: 0, iry: 0, sEnd: 1 };
+  var state = { z: 0 };
+
+  function ellipse(cx, cy, rx, ry) {
+    return 'M' + (cx - rx) + ' ' + cy +
+      'a' + rx + ' ' + ry + ' 0 1 0 ' + (2 * rx) + ' 0' +
+      'a' + rx + ' ' + ry + ' 0 1 0 ' + (-2 * rx) + ' 0Z';
+  }
+
+  function measure() {
+    var W = dive.clientWidth, H = dive.clientHeight;
+    g.W = W; g.H = H; g.cx = W / 2; g.cy = H / 2;
+    // A heavy oval zero: tall, with thick sides and a narrow counter.
+    var ory = Math.min(H * 0.43, (W * 0.44) / 0.74);
+    g.ory = ory; g.orx = ory * 0.74;
+    g.irx = g.orx * 0.44; g.iry = ory * 0.7;
+    // Scale at which the counter swallows the stage corners, plus margin.
+    g.sEnd = Math.sqrt(Math.pow(g.cx / g.irx, 2) + Math.pow(g.cy / g.iry, 2)) * 1.15;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  }
+
+  // Redraw the vector at scale s; geometry is rebuilt each frame so edges stay crisp.
+  function draw() {
+    var s = Math.exp(state.z * Math.log(g.sEnd));
+    var cx = g.cx, cy = g.cy, W = g.W, H = g.H;
+    var pad = Math.max(W, H) * s;
+    field.setAttribute('d',
+      'M' + (cx - pad) + ' ' + (cy - pad) + 'H' + (cx + pad) + 'V' + (cy + pad) + 'H' + (cx - pad) + 'Z' +
+      ellipse(cx, cy, g.orx * s, g.ory * s));
+    ring.setAttribute('d',
+      ellipse(cx, cy, g.orx * s + 1, g.ory * s + 1) + ellipse(cx, cy, g.irx * s, g.iry * s));
+    gsap.set(marks, { scale: s, autoAlpha: Math.max(0, 1 - state.z * 5) });
+  }
+
+  measure();
+  gsap.set(colorLayer, { autoAlpha: 1 });
+  gsap.set(photo, { scale: 1.4 });
+  gsap.set(copyCard, { autoAlpha: 0, y: 40 });
+  gsap.set(copyLines, { yPercent: 115 });
+  ScrollTrigger.addEventListener('refreshInit', function(){ measure(); draw(); });
+
+  var tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: dive, start: 'top top', end: '+=340%',
+      pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true
+    }
+  });
+  tl.to(state, { z: 1, duration: 6, onUpdate: draw }, 0)        // dive through the counter
+    .to(photo, { scale: 1.15, duration: 6 }, 0)
+    .set(colorLayer, { autoAlpha: 0 }, 6)
+    .to(photo, { scale: 1, duration: 3 }, 6)                     // photo settles
+    .to(copyCard, { autoAlpha: 1, y: 0, duration: 1.2 }, 6.4)    // copy rises in
+    .to(copyLines, { yPercent: 0, duration: 1.1, stagger: 0.28 }, 6.8)
+    .to({}, { duration: 1.2 });                                  // hold
+  draw();
+})();
+</script>
+

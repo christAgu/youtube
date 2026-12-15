@@ -1,0 +1,128 @@
+<!-- ============ 07 FOOTER: link columns + the big oval wordmark ============ -->
+<style>
+  .of{
+    background:var(--soft);color:var(--ink);border-radius:40px 40px 0 0;
+    padding:clamp(56px,9vh,96px) var(--gutter) 22px;overflow:hidden;
+  }
+  .of-top{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:32px}
+  .of-intro p{margin:0 0 18px;max-width:280px;font-family:var(--ov-display);font-weight:700;color:var(--forest);font-size:clamp(20px,1.8vw,26px);line-height:1.12;letter-spacing:-.025em}
+  .of-intro p em{font-style:normal;color:var(--tang)}
+  .of-col h3{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tang)}
+  .of-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .of-col a{text-decoration:none;font-weight:500;color:var(--ink);background:linear-gradient(var(--tang),var(--tang)) 0 100%/0 2px no-repeat;transition:color .2s,background-size .3s}
+  .of-col a:hover{color:var(--forest);background-size:100% 2px}
+  .of a:focus-visible,.of-top-btn:focus-visible{outline:3px solid var(--tang);outline-offset:3px;border-radius:4px}
+
+  .of-mark{
+    margin:clamp(40px,7vh,80px) 0 0;display:flex;justify-content:center;align-items:flex-end;
+    font-family:var(--ov-display);font-weight:800;color:var(--forest);
+    font-size:22vw;line-height:.86;letter-spacing:-.05em;white-space:nowrap;
+  }
+  .of-l{display:inline-block;overflow:hidden;padding:0 .02em .04em}
+  .of-l > span{display:inline-block;will-change:transform}
+  /* the O is the logo mark: a tall oval ring sitting on the baseline */
+  .of-o{
+    display:inline-block;width:.6em;height:.72em;margin-right:.04em;
+    border:.15em solid var(--forest);border-radius:50%;
+  }
+
+  .of-base{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+    border-top:1.5px solid var(--forest-12);margin-top:clamp(14px,2vh,24px);padding-top:18px;font-size:14px;
+  }
+  .of-base p{margin:0}
+  .of-top-btn{
+    display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;cursor:pointer;
+    color:var(--forest);font-weight:600;font-size:14px;padding:6px 0;
+  }
+  .of-top-btn span{
+    display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;
+    background:var(--forest);color:var(--lime);transition:background .25s,color .25s,transform .25s;
+  }
+  .of-top-btn:hover span{background:var(--tang);color:var(--ink);transform:translateY(-3px)}
+
+  @media (max-width:860px){
+    .of-top{grid-template-columns:1fr 1fr;gap:32px 20px}
+    .of-intro{grid-column:1 / -1}
+    .of{border-radius:28px 28px 0 0}
+  }
+</style>
+
+<footer class="of">
+  <div class="of-top">
+    <div class="of-intro">
+      <p>All of the ritual, <em>none</em> of the proof.</p>
+      <a class="ov-pill" href="#join">Join the Zero Club</a>
+    </div>
+    <nav class="of-col" aria-label="Shop">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="#range">The range</a></li>
+        <li><a href="#range">N°01 Rosemary</a></li>
+        <li><a href="#range">N°02 Grapefruit</a></li>
+        <li><a href="#range">N°03 Juniper</a></li>
+        <li><a href="#stockists">Discovery set</a></li>
+      </ul>
+    </nav>
+    <nav class="of-col" aria-label="Learn">
+      <h3>Learn</h3>
+      <ul>
+        <li><a href="#benefits">Why zero</a></li>
+        <li><a href="#ritual">Serve rituals</a></li>
+        <li><a href="#ritual">Botanical notes</a></li>
+        <li><a href="#benefits">How we distil</a></li>
+      </ul>
+    </nav>
+    <nav class="of-col" aria-label="Company">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#top">Our garden</a></li>
+        <li><a href="#stockists">Stockists</a></li>
+        <li><a href="#stockists">Wholesale</a></li>
+        <li><a href="#join">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="of-col" aria-label="Follow">
+      <h3>Follow</h3>
+      <ul>
+        <li><a href="#join">Instagram</a></li>
+        <li><a href="#join">Pinterest</a></li>
+        <li><a href="#join">TikTok</a></li>
+        <li><a href="#join">Newsletter</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <p class="of-mark" aria-label="Oval">
+    <span class="of-l" aria-hidden="true"><span><i class="of-o"></i></span></span><span class="of-l" aria-hidden="true"><span>v</span></span><span class="of-l" aria-hidden="true"><span>a</span></span><span class="of-l" aria-hidden="true"><span>l</span></span>
+  </p>
+
+  <div class="of-base">
+    <p>© 2026 Oval Botanicals · 0.0% ABV · Drink curious.</p>
+    <button class="of-top-btn" type="button">Back to top <span aria-hidden="true">↑</span></button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var foot = document.querySelector('.of');
+  foot.querySelector('.of-top-btn').addEventListener('click', function(){
+    if (window.OV && OV.lenis) OV.lenis.scrollTo(0, { duration: 1.6 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  if (OV.reduce) return;
+
+  // wordmark letters climb out of their masks over the last stretch of the page
+  gsap.fromTo(foot.querySelectorAll('.of-l > span'), { yPercent: 100 }, {
+    yPercent: 0, ease: 'none', stagger: .15,
+    scrollTrigger: { trigger: foot, start: 'top bottom', end: 'bottom bottom', scrub: .6 }
+  });
+
+  gsap.from(foot.querySelectorAll('.of-intro, .of-col'), {
+    y: 36, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .08,
+    scrollTrigger: { trigger: foot, start: 'top 85%', toggleActions: 'play none none reverse' }
+  });
+})();
+</script>
+

@@ -1,0 +1,287 @@
+<!-- ============ 06 CTA: raise a zero (oval photo reveal) + stockists + newsletter ============ -->
+<style>
+  .oc{background:var(--lime);padding:var(--section-y) 0 calc(var(--section-y) * .8);overflow:hidden}
+
+  /* ---- the closing moment ---- */
+  .oc-stage{
+    height:100vh;height:100svh;min-height:560px;
+    display:flex;flex-direction:column;
+    padding:clamp(72px,11vh,110px) var(--gutter) clamp(20px,4vh,40px);
+  }
+  .oc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(18px,3vh,32px)}
+  .oc-title{
+    margin:0;font-family:var(--ov-display);font-weight:800;color:var(--forest);
+    font-size:clamp(40px,8.4vw,128px);line-height:.95;letter-spacing:-.045em;
+  }
+  .oc-title em{font-style:normal;color:var(--tang)}
+  .oc-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+  .oc-w > span{display:inline-block;will-change:transform}
+  .oc-sub{margin:0;max-width:330px;font-size:17px}
+
+  .oc-oval{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:clamp(24px,4vw,56px)}
+  .oc-photo{
+    position:absolute;inset:0;overflow:hidden;background:var(--soft);border-radius:clamp(24px,4vw,56px);
+    -webkit-clip-path:ellipse(75% 80% at 50% 50%);clip-path:ellipse(75% 80% at 50% 50%);
+  }
+  .oc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:50% 50%}
+  .oc-ring{
+    position:absolute;left:50%;top:50%;width:36%;height:60%;
+    transform:translate(-50%,-50%);border:clamp(8px,1vw,14px) solid var(--forest);border-radius:50%;
+    pointer-events:none;opacity:0;
+  }
+  .oc-badge{
+    position:absolute;right:clamp(12px,3vw,40px);bottom:clamp(12px,3vh,30px);
+    background:var(--soft-94);color:var(--forest);border-radius:999px;padding:10px 16px;
+    font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--shadow);
+  }
+  .oc-badge b{color:var(--tang);font-weight:600}
+
+  /* ---- cards ---- */
+  .oc-cards{
+    display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,2vw,28px);
+    padding:clamp(40px,7vh,80px) var(--gutter) 0;
+  }
+  .oc-card{
+    background:var(--soft);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:clamp(24px,3.4vw,48px);display:flex;flex-direction:column;
+  }
+  .oc-card h3{
+    margin:0 0 10px;font-family:var(--ov-display);font-weight:700;color:var(--forest);
+    font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.03em;
+  }
+  .oc-card h3 em{font-style:normal;color:var(--tang)}
+  .oc-card > p{margin:0 0 22px}
+
+  .oc-shops{
+    list-style:none;margin:0 0 26px;padding:0;
+    display:grid;grid-template-columns:1fr 1fr;column-gap:28px;
+  }
+  .oc-shops li{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    padding:13px 0;border-bottom:1.5px solid var(--forest-12);transition:color .25s;
+  }
+  .oc-shops strong{font-weight:600;color:var(--ink)}
+  .oc-shops span{font-size:14px;color:var(--forest);white-space:nowrap}
+  .oc-shops li.is-near strong{color:var(--forest)}
+  .oc-shops li.is-near span{color:var(--ink);background:var(--tang-20);border-radius:999px;padding:2px 9px}
+
+  .oc-form{margin-top:auto}
+  .oc-label{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);margin-bottom:8px}
+  .oc-row{display:flex;gap:10px}
+  .oc-input{
+    flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--white);
+    border:1.5px solid var(--forest-24);border-radius:999px;padding:11px 18px;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .oc-input::placeholder{color:rgba(31,59,44,.5)}
+  .oc-input:focus{outline:none;border-color:var(--tang);box-shadow:0 0 0 3px var(--tang-20),0 0 0 1.5px var(--tang)}
+  .oc-input[aria-invalid="true"]{border-color:var(--tang)}
+  .oc .ov-pill:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+  .oc-msg{min-height:1.55em;margin:10px 0 0;font-size:15px;color:var(--ink)}
+  .oc-msg.is-error::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tang);margin-right:8px;vertical-align:1px}
+  .oc-msg.is-ok{font-weight:600;color:var(--forest)}
+
+  .oc-card--join{background:var(--forest);color:var(--soft)}
+  .oc-card--join h3{color:var(--lime)}
+  .oc-card--join .oc-label{color:var(--lime)}
+  .oc-card--join .oc-input{border-color:transparent}
+  .oc-card--join .oc-input:focus,.oc-card--join .oc-input[aria-invalid="true"]{border-color:var(--tang)}
+  .oc-card--join .ov-pill{background:var(--lime);color:var(--forest)}
+  .oc-card--join .ov-pill:hover{background:var(--tang);color:var(--ink)}
+  .oc-card--join .oc-msg{color:var(--soft)}
+  .oc-card--join .oc-msg.is-ok{color:var(--lime)}
+  .oc-perks{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .oc-perks li{font-size:14px;border:1.5px solid rgba(244,251,208,.3);border-radius:999px;padding:6px 12px}
+  .oc-done{display:none;align-items:center;gap:14px;margin-top:4px}
+  .oc-done-mark{flex:none;width:30px;height:40px;border:7px solid var(--lime);border-radius:50%}
+  .oc-form.is-sent .oc-row,.oc-form.is-sent .oc-label{display:none}
+  .oc-form.is-sent .oc-done{display:flex}
+  .oc-form.is-sent .oc-msg{display:none}
+  .oc-done p{margin:0;font-weight:600;color:var(--lime)}
+
+  @media (max-width:860px){
+    .oc-stage{height:88vh;height:88svh;min-height:520px}
+    .oc-head{margin-bottom:16px}
+    .oc-sub{max-width:none;font-size:16px}
+    .oc-cards{grid-template-columns:1fr}
+    .oc-ring{width:60%;height:52%}
+  }
+  @media (max-width:520px){
+    .oc-shops{grid-template-columns:1fr}
+    .oc-row{flex-direction:column}
+    .oc-row .ov-pill{justify-content:center}
+    .oc-badge{font-size:12px;padding:8px 13px}
+  }
+</style>
+
+<section id="stockists" class="oc" aria-labelledby="oc-title">
+  <div class="oc-stage">
+    <div class="oc-head">
+      <h2 class="oc-title" id="oc-title">
+        <span class="oc-w"><span>Raise</span></span>
+        <span class="oc-w"><span>a</span></span>
+        <span class="oc-w"><span><em>zero.</em></span></span>
+      </h2>
+      <p class="oc-sub">Long tables, loud laughs, clear heads in the morning. Pour Oval wherever the good company gathers.</p>
+    </div>
+    <div class="oc-oval">
+      <div class="oc-photo">
+        <img src="assets/cta.webp" alt="Friends round a garden table in daylight, clinking glasses over salads, bread and a carafe of juice" width="1600" height="1066" loading="lazy" decoding="async">
+      </div>
+      <div class="oc-ring" aria-hidden="true"></div>
+      <span class="oc-badge">Cheers at <b>0.0%</b></span>
+    </div>
+  </div>
+
+  <div class="oc-cards">
+    <div class="oc-card oc-card--shops">
+      <p class="ov-eyebrow">Stockists</p>
+      <h3>Find a bottle <em>nearby</em></h3>
+      <p>Our favourite delis, bottle shops and grocers already have Oval on the shelf.</p>
+      <ul class="oc-shops">
+        <li data-pc="BS"><strong>Greengage Deli</strong><span>Bristol</span></li>
+        <li data-pc="M"><strong>The Pantry Row</strong><span>Manchester</span></li>
+        <li data-pc="EH"><strong>Fennel &amp; Fig</strong><span>Edinburgh</span></li>
+        <li data-pc="BN"><strong>Low Tide Grocer</strong><span>Brighton</span></li>
+        <li data-pc="LS"><strong>Quince Cellar</strong><span>Leeds</span></li>
+        <li data-pc="E"><strong>Hedgerow Market</strong><span>London</span></li>
+      </ul>
+      <form class="oc-form oc-find" novalidate>
+        <label class="oc-label" for="oc-postcode">Find near you</label>
+        <div class="oc-row">
+          <input class="oc-input" id="oc-postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code" placeholder="Postcode, e.g. BS1 4DJ" aria-describedby="oc-find-msg">
+          <button class="ov-pill" type="submit">Search</button>
+        </div>
+        <p class="oc-msg" id="oc-find-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="oc-card oc-card--join" id="join">
+      <p class="ov-eyebrow">Newsletter</p>
+      <h3>Join the Zero Club</h3>
+      <p>New botanicals, seasonal serves and first dibs on small batches, about twice a month.</p>
+      <ul class="oc-perks">
+        <li>Early batch access</li>
+        <li>Serve cards</li>
+        <li>Members' tastings</li>
+      </ul>
+      <form class="oc-form oc-join" novalidate>
+        <label class="oc-label" for="oc-email">Email address</label>
+        <div class="oc-row">
+          <input class="oc-input" id="oc-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="oc-join-msg">
+          <button class="ov-pill" type="submit">Join</button>
+        </div>
+        <p class="oc-msg" id="oc-join-msg" role="status" aria-live="polite"></p>
+        <div class="oc-done" role="status" aria-live="polite">
+          <span class="oc-done-mark" aria-hidden="true"></span>
+          <p class="oc-done-text"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('stockists');
+
+  /* ---- newsletter: front-end only ---- */
+  var join = root.querySelector('.oc-join');
+  var email = join.querySelector('#oc-email');
+  var joinMsg = join.querySelector('#oc-join-msg');
+  function setMsg(el, text, kind){ el.textContent = text; el.className = 'oc-msg' + (kind ? ' is-' + kind : ''); }
+  join.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!v) { email.setAttribute('aria-invalid', 'true'); setMsg(joinMsg, 'Pop your email in first and we will save you a seat.', 'error'); email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { email.setAttribute('aria-invalid', 'true'); setMsg(joinMsg, 'That email looks a little off. Mind checking it?', 'error'); email.focus(); return; }
+    email.removeAttribute('aria-invalid');
+    setMsg(joinMsg, '', '');
+    join.querySelector('.oc-done-text').textContent = "You're in. First pour's on us — check your inbox.";
+    join.classList.add('is-sent');
+  });
+  email.addEventListener('input', function(){ if (email.hasAttribute('aria-invalid')) { email.removeAttribute('aria-invalid'); setMsg(joinMsg, '', ''); } });
+
+  /* ---- stockist finder: matches the postcode area to a shop ---- */
+  var find = root.querySelector('.oc-find');
+  var pc = find.querySelector('#oc-postcode');
+  var findMsg = find.querySelector('#oc-find-msg');
+  var shops = root.querySelectorAll('.oc-shops li');
+  find.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = pc.value.trim().toUpperCase().replace(/\s+/g, ' ');
+    shops.forEach(function(li){ li.classList.remove('is-near'); });
+    if (!/^[A-Z]{1,2}\d[A-Z\d]?( ?\d[A-Z]{2})?$/.test(v)) { pc.setAttribute('aria-invalid', 'true'); setMsg(findMsg, 'Try a postcode like BS1 4DJ or just the first half, like M4.', 'error'); pc.focus(); return; }
+    pc.removeAttribute('aria-invalid');
+    var area = v.match(/^[A-Z]+/)[0], hit = null;
+    shops.forEach(function(li){ if (!hit && li.dataset.pc === area) hit = li; });
+    if (hit) { hit.classList.add('is-near'); setMsg(findMsg, hit.querySelector('strong').textContent + ' is right on your doorstep.', 'ok'); }
+    else setMsg(findMsg, 'Nothing in ' + area + ' just yet. Order online and we will post it to you.', '');
+  });
+
+  if (OV.reduce) return;
+
+  /* ---- the oval reveal ---- */
+  var stage = root.querySelector('.oc-stage');
+  var photo = root.querySelector('.oc-photo');
+  var img = photo.querySelector('img');
+  var ring = root.querySelector('.oc-ring');
+  var words = root.querySelectorAll('.oc-w > span');
+  var sub = root.querySelector('.oc-sub');
+  var badge = root.querySelector('.oc-badge');
+  var mobile = matchMedia('(max-width:860px)');
+
+  // ellipse radii in % of the frame: small tall oval -> wide soft-cornered frame
+  var shape = { rx: 18, ry: 30 };
+  function from(){ return mobile.matches ? { rx: 28, ry: 34 } : { rx: 18, ry: 30 }; }
+  function paint(){
+    var c = 'ellipse(' + shape.rx + '% ' + shape.ry + '% at 50% 50%)';
+    photo.style.clipPath = c; photo.style.webkitClipPath = c;
+    // the ring hugs the clip edge (radius% of width/height -> diameter%)
+    ring.style.width = (shape.rx * 2) + '%';
+    ring.style.height = (shape.ry * 2) + '%';
+  }
+
+  gsap.set(words, { yPercent: 110 });
+  gsap.set(sub, { autoAlpha: 0, y: 20 });
+  gsap.set(badge, { autoAlpha: 0, y: 16 });
+  gsap.set(ring, { opacity: 1 });
+  gsap.set(img, { scale: 1.3 });
+  var s0 = from(); shape.rx = s0.rx; shape.ry = s0.ry; paint();
+
+  // headline rises as the stage arrives
+  gsap.to(words, {
+    yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: .09,
+    scrollTrigger: { trigger: stage, start: 'top 70%', toggleActions: 'play none none reverse' }
+  });
+  gsap.to(sub, {
+    autoAlpha: 1, y: 0, duration: .9, ease: 'power3.out', delay: .3,
+    scrollTrigger: { trigger: stage, start: 'top 70%', toggleActions: 'play none none reverse' }
+  });
+
+  var tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: stage, start: 'top top', end: '+=110%',
+      pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true
+    }
+  });
+  tl.to(shape, { rx: 75, ry: 80, duration: 5, ease: 'power1.inOut', onUpdate: paint }, 0)
+    .to(img, { scale: 1, duration: 5, ease: 'power1.out' }, 0)
+    .to(ring, { opacity: 0, duration: 1.3 }, 1.8)
+    .to(badge, { autoAlpha: 1, y: 0, duration: 1 }, 4.4)
+    .to({}, { duration: .8 });
+
+  mobile.addEventListener('change', function(){ ScrollTrigger.refresh(); });
+  ScrollTrigger.addEventListener('refreshInit', function(){
+    if (tl.progress() === 0) { var s = from(); shape.rx = s.rx; shape.ry = s.ry; paint(); }
+  });
+
+  /* ---- cards rise in ---- */
+  gsap.from(root.querySelectorAll('.oc-card'), {
+    y: 70, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: .14,
+    scrollTrigger: { trigger: root.querySelector('.oc-cards'), start: 'top 85%', toggleActions: 'play none none reverse' }
+  });
+})();
+</script>
+

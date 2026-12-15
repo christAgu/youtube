@@ -1,0 +1,249 @@
+<!-- ============ 05 REVIEWS: press marquee + aggregate + customer cards ============ -->
+<style>
+  .ov5{
+    position:relative;background:var(--white);color:var(--ink);
+    border-radius:40px 40px 0 0;padding:clamp(56px,9vh,110px) 0 var(--section-y);
+    overflow:hidden;
+  }
+  /* press marquee */
+  .ov5-marquee{overflow:hidden;width:100%;padding:6px 0 10px;border-bottom:1.5px solid var(--forest-12)}
+  .ov5-track{display:flex;width:max-content;will-change:transform}
+  .ov5-group{display:flex;align-items:center;flex:none}
+  .ov5-name{
+    font-family:var(--ov-display);font-weight:700;color:var(--forest);white-space:nowrap;
+    font-size:clamp(40px,7vw,96px);line-height:1.1;letter-spacing:-.04em;padding:0 .32em;
+  }
+  .ov5-sep{color:var(--tang);font-size:clamp(28px,4.2vw,60px);line-height:1;flex:none}
+
+  /* pull quotes */
+  .ov5-quotes{
+    list-style:none;margin:0;padding:clamp(26px,4vh,40px) var(--gutter) 0;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.4vw,32px);
+  }
+  .ov5-quotes li{border-top:2px solid var(--tang);padding-top:14px}
+  .ov5-quotes q{display:block;font-size:15.5px;line-height:1.45;color:var(--ink);quotes:"\201C" "\201D"}
+  .ov5-quotes cite{display:block;margin-top:10px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+
+  /* heading + aggregate */
+  .ov5-head{
+    padding:clamp(64px,10vh,120px) var(--gutter) clamp(36px,5vh,56px);
+    display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end;
+  }
+  .ov5-score{
+    justify-self:end;display:flex;align-items:center;gap:18px;
+    background:var(--soft);border-radius:var(--radius);padding:18px 24px;
+  }
+  .ov5-num{font-family:var(--ov-display);font-weight:800;color:var(--forest);font-size:clamp(44px,5vw,68px);line-height:1;letter-spacing:-.04em}
+  .ov5-num small{font-size:.42em;color:var(--tang);letter-spacing:0;margin-left:4px}
+  .ov5-score p{margin:6px 0 0;font-size:15px;line-height:1.35}
+  .ov5-score b{color:var(--forest)}
+
+  /* stars */
+  .ov5-stars{position:relative;display:inline-block;height:18px;line-height:0}
+  .ov5-stars svg{display:block;height:18px;width:auto}
+  .ov5-stars-base{color:var(--forest-24)}
+  .ov5-stars-fill{position:absolute;inset:0 auto 0 0;width:100%;overflow:hidden;color:var(--tang)}
+  .ov5-stars-fill svg{width:calc(18px * 122 / 22);max-width:none}
+  .ov5-stars--lg,.ov5-stars--lg svg{height:22px}
+  .ov5-stars--lg .ov5-stars-fill svg{width:122px}
+
+  /* review cards */
+  .ov5-grid{
+    padding:0 var(--gutter);display:grid;grid-template-columns:repeat(3,1fr);
+    gap:clamp(16px,2vw,26px);align-items:start;
+  }
+  .ov5-col{display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)}
+  .ov5-col:nth-child(2){margin-top:clamp(40px,6vw,90px)}
+  .ov5-col:nth-child(3){margin-top:clamp(16px,2.5vw,36px)}
+  .ov5-card{
+    background:var(--soft);border-radius:var(--radius);padding:clamp(22px,2.4vw,32px);
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .ov5-card blockquote{margin:0;font-size:17px;line-height:1.5}
+  .ov5-card blockquote strong{font-family:var(--ov-display);font-weight:700;color:var(--forest);font-size:19px;letter-spacing:-.02em;display:block;margin-bottom:8px;line-height:1.2}
+  .ov5-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1.5px solid var(--forest-12)}
+  .ov5-who{font-weight:600;color:var(--forest);font-size:15px}
+  .ov5-who span{display:block;font-weight:400;color:var(--ink);font-size:13.5px;opacity:.8}
+  .ov5-bottle{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--forest);background:var(--white);border-radius:999px;padding:6px 11px}
+  .ov5-bottle::before{content:"";display:inline-block;width:7px;height:9px;border-radius:50%;background:var(--tang);margin-right:7px;vertical-align:0}
+  .ov5-foot{padding:clamp(36px,5vh,56px) var(--gutter) 0;text-align:center}
+
+  /* reduced motion: static marquee that wraps */
+  html:not(.ov-motion) .ov5-track{width:auto;flex-wrap:wrap;justify-content:center}
+  html:not(.ov-motion) .ov5-group{flex-wrap:wrap;justify-content:center}
+  html:not(.ov-motion) .ov5-group[aria-hidden]{display:none}
+  html:not(.ov-motion) .ov5-name{white-space:normal;text-align:center}
+
+  @media (max-width:1100px){
+    .ov5-quotes{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:860px){
+    .ov5{border-radius:28px 28px 0 0}
+    .ov5-name{font-size:clamp(34px,10vw,52px)}
+    .ov5-sep{font-size:clamp(24px,7vw,36px)}
+    .ov5-quotes{grid-template-columns:1fr 1fr}
+    .ov5-head{grid-template-columns:1fr}
+    .ov5-score{justify-self:start}
+    .ov5-grid{grid-template-columns:1fr}
+    .ov5-col:nth-child(2),.ov5-col:nth-child(3){margin-top:0}
+  }
+  @media (max-width:520px){
+    .ov5-quotes{grid-template-columns:1fr}
+  }
+</style>
+
+<section id="reviews" class="ov5" aria-labelledby="ov5-title">
+  <div class="ov5-marquee" aria-label="As featured in">
+    <div class="ov5-track">
+      <div class="ov5-group">
+        <span class="ov5-name">The Sober Table</span><span class="ov5-sep" aria-hidden="true">✺</span>
+        <span class="ov5-name">Field &amp; Glass</span><span class="ov5-sep" aria-hidden="true">✺</span>
+        <span class="ov5-name">Weekend Pour</span><span class="ov5-sep" aria-hidden="true">✺</span>
+        <span class="ov5-name">Kitchen Notes</span><span class="ov5-sep" aria-hidden="true">✺</span>
+        <span class="ov5-name">The Long Lunch</span><span class="ov5-sep" aria-hidden="true">✺</span>
+      </div>
+      <div class="ov5-group" aria-hidden="true">
+        <span class="ov5-name">The Sober Table</span><span class="ov5-sep">✺</span>
+        <span class="ov5-name">Field &amp; Glass</span><span class="ov5-sep">✺</span>
+        <span class="ov5-name">Weekend Pour</span><span class="ov5-sep">✺</span>
+        <span class="ov5-name">Kitchen Notes</span><span class="ov5-sep">✺</span>
+        <span class="ov5-name">The Long Lunch</span><span class="ov5-sep">✺</span>
+      </div>
+    </div>
+  </div>
+
+  <ul class="ov5-quotes">
+    <li><q>The first alcohol-free bottle we'd happily leave out on the table.</q><cite>The Sober Table</cite></li>
+    <li><q>Rosemary that tastes picked, not pressed into a flavouring lab.</q><cite>Field &amp; Glass</cite></li>
+    <li><q>Our new house pour for Saturdays that start before noon.</q><cite>Weekend Pour</cite></li>
+    <li><q>Bitter, bright and properly grown-up. Pairs with anything salty.</q><cite>Kitchen Notes</cite></li>
+    <li><q>Three-hour lunch, zero regret. The juniper does the heavy lifting.</q><cite>The Long Lunch</cite></li>
+  </ul>
+
+  <div class="ov5-head">
+    <div>
+      <p class="ov-eyebrow">Word from the table</p>
+      <h2 class="ov-h2" id="ov5-title">Poured once. <em>Reordered</em> twice.</h2>
+    </div>
+    <div class="ov5-score">
+      <div class="ov5-num"><span class="ov5-count" data-to="4.9">4.9</span><small>/ 5</small></div>
+      <div>
+        <span class="ov5-stars ov5-stars--lg" role="img" aria-label="4.9 out of 5 stars">
+          <svg class="ov5-stars-base" viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><path id="ov5-s" d="M11 1.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L11 16.1l-6.1 3.5 1.5-6.8L1.2 8.2l6.9-.7z"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg>
+          <span class="ov5-stars-fill" style="width:98%"><svg viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg></span>
+        </span>
+        <p>from <b>2,300+ reviews</b><br>across all three bottles</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov5-grid">
+    <div class="ov5-col">
+      <article class="ov5-card">
+        <span class="ov5-stars" role="img" aria-label="5 out of 5 stars"><svg class="ov5-stars-base" viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg><span class="ov5-stars-fill"><svg viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg></span></span>
+        <blockquote><strong>Finally, a proper aperitivo.</strong>Over ice with a strip of peel and nobody at dinner clocked it was zero-proof. I've stopped buying anything else for Friday nights.</blockquote>
+        <div class="ov5-meta"><div class="ov5-who">Priya S.<span>Bristol</span></div><span class="ov5-bottle">N°02 Grapefruit</span></div>
+      </article>
+      <article class="ov5-card">
+        <span class="ov5-stars" role="img" aria-label="5 out of 5 stars"><svg class="ov5-stars-base" viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg><span class="ov5-stars-fill"><svg viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg></span></span>
+        <blockquote><strong>Tastes like a walk.</strong>Piney, a bit resinous, dry finish. Great with tonic.</blockquote>
+        <div class="ov5-meta"><div class="ov5-who">Tomás R.<span>Valencia</span></div><span class="ov5-bottle">N°03 Juniper</span></div>
+      </article>
+    </div>
+    <div class="ov5-col">
+      <article class="ov5-card">
+        <span class="ov5-stars" role="img" aria-label="5 out of 5 stars"><svg class="ov5-stars-base" viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg><span class="ov5-stars-fill"><svg viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg></span></span>
+        <blockquote><strong>My pregnancy lifesaver.</strong>Nine months of lime soda was wearing thin. This has actual bite and a herby backbone, and it made the evenings feel like mine again.</blockquote>
+        <div class="ov5-meta"><div class="ov5-who">Hannah K.<span>Leeds</span></div><span class="ov5-bottle">N°01 Rosemary</span></div>
+      </article>
+      <article class="ov5-card">
+        <span class="ov5-stars" role="img" aria-label="5 out of 5 stars"><svg class="ov5-stars-base" viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg><span class="ov5-stars-fill"><svg viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg></span></span>
+        <blockquote><strong>Bought one. Now a subscriber.</strong>The grapefruit spritz is my go-to when friends come round.</blockquote>
+        <div class="ov5-meta"><div class="ov5-who">Marcus O.<span>Manchester</span></div><span class="ov5-bottle">Discovery set</span></div>
+      </article>
+    </div>
+    <div class="ov5-col">
+      <article class="ov5-card">
+        <span class="ov5-stars" role="img" aria-label="5 out of 5 stars"><svg class="ov5-stars-base" viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg><span class="ov5-stars-fill"><svg viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg></span></span>
+        <blockquote><strong>Not sweet. Thank you.</strong>Every other alcohol-free bottle I've tried tastes like cordial. This one tastes like someone actually cooked with rosemary.</blockquote>
+        <div class="ov5-meta"><div class="ov5-who">Elena V.<span>Lisbon</span></div><span class="ov5-bottle">N°01 Rosemary</span></div>
+      </article>
+      <article class="ov5-card">
+        <span class="ov5-stars" role="img" aria-label="5 out of 5 stars"><svg class="ov5-stars-base" viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg><span class="ov5-stars-fill"><svg viewBox="0 0 122 22" aria-hidden="true"><g fill="currentColor"><use href="#ov5-s"/><use href="#ov5-s" x="25"/><use href="#ov5-s" x="50"/><use href="#ov5-s" x="75"/><use href="#ov5-s" x="100"/></g></svg></span></span>
+        <blockquote><strong>Dry January, extended.</strong>Started as a one-month thing. It's September. The juniper with soda and a sprig of thyme is unbeatable after a long run.</blockquote>
+        <div class="ov5-meta"><div class="ov5-who">Callum J.<span>Edinburgh</span></div><span class="ov5-bottle">N°03 Juniper</span></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="ov5-foot"><a class="ov-more" href="#range">Find your bottle <span>+</span></a></div>
+</section>
+
+<script>
+(function () {
+  if (OV.reduce) return;
+  var sec = document.getElementById('reviews');
+
+  /* ---- press marquee: loop whose speed + direction follow scroll velocity ---- */
+  var track = sec.querySelector('.ov5-track');
+  var loop = gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
+  var dir = 1;
+  var proxy = { ts: 1 };
+  function applyTs(){ loop.timeScale(proxy.ts); }
+  ScrollTrigger.create({
+    trigger: sec, start: 'top bottom', end: 'bottom top',
+    onUpdate: function (self) {
+      var v = self.getVelocity();
+      if (Math.abs(v) < 5) return;
+      dir = v < 0 ? -1 : 1;
+      var boost = dir * Math.min(1 + Math.abs(v) / 260, 7);
+      proxy.ts = boost; applyTs();
+      gsap.to(proxy, { ts: dir, duration: 1.2, ease: 'power3.out', overwrite: true, onUpdate: applyTs });
+    }
+  });
+  // negative timeScale on a repeating tween needs time > 0 to run backwards forever
+  loop.totalTime(loop.duration() * 100);
+
+  /* ---- heading + aggregate ---- */
+  var count = sec.querySelector('.ov5-count');
+  var bigFill = sec.querySelector('.ov5-score .ov5-stars-fill');
+  var n = { v: 0 };
+  count.textContent = '0.0';
+  gsap.set(bigFill, { width: '0%' });
+  gsap.from('.ov5-head > div > *', {
+    y: 30, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .1,
+    scrollTrigger: { trigger: '.ov5-head', start: 'top 82%', once: true }
+  });
+  ScrollTrigger.create({
+    trigger: '.ov5-score', start: 'top 88%', once: true,
+    onEnter: function () {
+      gsap.to(n, { v: 4.9, duration: 1.8, ease: 'power2.out', onUpdate: function(){ count.textContent = n.v.toFixed(1); } });
+      gsap.to(bigFill, { width: '98%', duration: 1.8, ease: 'power2.out' });
+    }
+  });
+
+  /* ---- press quotes ---- */
+  gsap.from(sec.querySelectorAll('.ov5-quotes li'), {
+    y: 24, autoAlpha: 0, duration: .8, ease: 'power3.out', stagger: .08,
+    scrollTrigger: { trigger: '.ov5-quotes', start: 'top 88%', once: true }
+  });
+
+  /* ---- review cards: rise + unrotate, then stars fill left to right ---- */
+  var cards = gsap.utils.toArray(sec.querySelectorAll('.ov5-card'));
+  cards.forEach(function (card) {
+    gsap.set(card, { y: 60, autoAlpha: 0, rotation: gsap.utils.random(-2, 2, .1) });
+    gsap.set(card.querySelector('.ov5-stars-fill'), { width: '0%' });
+  });
+  ScrollTrigger.batch(cards, {
+    start: 'top 90%', once: true,
+    onEnter: function (batch) {
+      var tl = gsap.timeline();
+      tl.to(batch, { y: 0, rotation: 0, autoAlpha: 1, duration: 1, ease: 'power3.out', stagger: .12 });
+      batch.forEach(function (card, i) {
+        tl.to(card.querySelector('.ov5-stars-fill'), { width: '100%', duration: .9, ease: 'power2.inOut' }, .35 + i * .12);
+      });
+    }
+  });
+})();
+</script>
+

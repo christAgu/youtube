@@ -1,0 +1,188 @@
+<!-- ============ 02 BENEFITS: why zero — sticky stat + four benefit rows ============ -->
+<style>
+  .ob{
+    position:relative;background:var(--soft);border-radius:40px 40px 0 0;
+    padding:var(--section-y) var(--gutter);
+  }
+  .ob-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    gap:clamp(32px,6vw,110px);max-width:1320px;margin:0 auto;align-items:start;
+  }
+  .ob-side{position:sticky;top:clamp(96px,14vh,130px)}
+  .ob-lede{margin:22px 0 0;max-width:400px}
+
+  /* the big rolling stat */
+  .ob-stat{margin-top:clamp(28px,5vh,52px);padding-top:22px;border-top:1.5px solid var(--forest-24)}
+  .ob-stat-win{
+    position:relative;overflow:hidden;
+    height:clamp(78px,9.5vw,138px);
+  }
+  .ob-stat-val{
+    position:absolute;left:0;top:0;white-space:nowrap;
+    font-family:var(--ov-display);font-weight:800;color:var(--forest);
+    font-size:clamp(68px,8.4vw,122px);line-height:1.1;letter-spacing:-.05em;
+    will-change:transform;
+  }
+  .ob-stat-val small{font-size:.36em;letter-spacing:-.02em;color:var(--tang);margin-left:.14em;font-weight:700}
+  .ob-stat-label{margin:8px 0 0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+  .ob-stat-dots{display:flex;gap:6px;margin-top:18px}
+  .ob-stat-dots i{width:22px;height:4px;border-radius:4px;background:var(--forest-24);transition:background .35s,width .35s}
+  .ob-stat-dots i.is-on{background:var(--tang);width:40px}
+
+  /* rows */
+  .ob-list{list-style:none;margin:0;padding:0}
+  .ob-row{position:relative;padding:clamp(28px,5vh,48px) 0 clamp(36px,7vh,72px)}
+  .ob-rule{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--forest);transform-origin:0 50%}
+  .ob-row-head{display:flex;align-items:baseline;gap:clamp(14px,2vw,26px)}
+  .ob-idx{
+    flex:none;font-family:var(--ov-display);font-weight:800;color:var(--tang);
+    font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.05em;
+  }
+  .ob-row h3{
+    margin:0;font-family:var(--ov-display);font-weight:700;color:var(--forest);
+    font-size:clamp(22px,2.3vw,32px);line-height:1.08;letter-spacing:-.03em;
+  }
+  .ob-row p{margin:18px 0 0;max-width:480px;padding-left:calc(clamp(40px,5vw,72px)*1.25 + clamp(14px,2vw,26px))}
+  .ob-rstat{
+    display:flex;align-items:baseline;gap:10px;margin-top:20px;
+    padding-left:calc(clamp(40px,5vw,72px)*1.25 + clamp(14px,2vw,26px));
+  }
+  .ob-rstat b{font-family:var(--ov-display);font-weight:800;color:var(--forest);font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.04em}
+  .ob-rstat b small{font-size:.45em;color:var(--tang);margin-left:.12em}
+  .ob-rstat span{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+  /* motion on, desktop: stat lives in the sticky column, inactive rows fade */
+  html.ov-motion .ob-row{transition:opacity .5s ease}
+  @media (min-width:861px){
+    html.ov-motion .ob-row{opacity:.35}
+    html.ov-motion .ob-row.is-active{opacity:1}
+    html.ov-motion .ob-rstat{display:none}
+  }
+  /* no motion: the sticky stat is dropped, each row carries its own */
+  html:not(.ov-motion) .ob-stat{display:none}
+
+  @media (max-width:860px){
+    .ob{border-radius:28px 28px 0 0}
+    .ob-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+    .ob-side{position:static}
+    .ob-stat{display:none}
+    .ob-row p,.ob-rstat{padding-left:0}
+    .ob-row{padding:26px 0 34px}
+  }
+</style>
+
+<section id="benefits" class="ob" aria-labelledby="ob-title">
+  <div class="ob-grid">
+    <div class="ob-side">
+      <p class="ov-eyebrow">Why zero</p>
+      <h2 class="ov-h2 ob-title" id="ob-title"><span class="ov-line"><span class="ov-line-in">Keep the toast.</span></span><span class="ov-line"><span class="ov-line-in"><em>Lose</em> the fog.</span></span></h2>
+      <p class="ob-lede">Oval pours like a proper nightcap: bitter, aromatic, built to be sipped slowly. It just leaves tomorrow exactly as you planned it.</p>
+
+      <div class="ob-stat" aria-hidden="true">
+        <div class="ob-stat-win"><span class="ob-stat-val">0.0<small>%</small></span></div>
+        <p class="ob-stat-label">alcohol by volume</p>
+        <div class="ob-stat-dots"><i class="is-on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <ol class="ob-list">
+      <li class="ob-row is-active" data-num="0.0" data-dec="1" data-unit="%" data-label="alcohol by volume">
+        <span class="ob-rule" aria-hidden="true"></span>
+        <div class="ob-row-head"><span class="ob-idx">01</span><h3>Wake up on the right side of Sunday</h3></div>
+        <p>No haze, no half-day lost to the sofa. A second glass costs you nothing but another ice cube, so the early run, the market or the long lie-in stays yours.</p>
+        <div class="ob-rstat"><b>0.0<small>%</small></b><span>alcohol by volume</span></div>
+      </li>
+      <li class="ob-row" data-num="3" data-dec="0" data-unit="" data-label="botanicals, distilled one by one">
+        <span class="ob-rule" aria-hidden="true"></span>
+        <div class="ob-row-head"><span class="ob-idx">02</span><h3>All of the ritual, none of the regret</h3></div>
+        <p>The heavy glass, the long pour, the twist of peel. Rosemary, pink grapefruit and wild juniper give it the bite and the slow finish you reach for at the end of a day.</p>
+        <div class="ob-rstat"><b>3</b><span>botanicals, distilled one by one</span></div>
+      </li>
+      <li class="ob-row" data-num="30" data-dec="0" data-unit="kcal" data-label="in a 50 ml serve">
+        <span class="ob-rule" aria-hidden="true"></span>
+        <div class="ob-row-head"><span class="ob-idx">03</span><h3>Light enough for a Tuesday</h3></div>
+        <p>Thirty calories a serve and no added sugar. Top it with soda and a wedge and you have a weeknight drink that doesn't need a weekend to recover from.</p>
+        <div class="ob-rstat"><b>30<small>kcal</small></b><span>in a 50 ml serve</span></div>
+      </li>
+      <li class="ob-row" data-num="1" data-dec="0" data-unit="farm" data-label="where it's grown and stilled">
+        <span class="ob-rule" aria-hidden="true"></span>
+        <div class="ob-row-head"><span class="ob-idx">04</span><h3>Grown and stilled in one place</h3></div>
+        <p>Every leaf and peel is picked a short walk from the copper still, then distilled the same week. You can taste the hillside, not the supply chain.</p>
+        <div class="ob-rstat"><b>1<small>farm</small></b><span>where it's grown and stilled</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+(function () {
+  if (OV.reduce) return;
+
+  var sec = document.getElementById('benefits');
+  var rows = [].slice.call(sec.querySelectorAll('.ob-row'));
+  var win = sec.querySelector('.ob-stat-win');
+  var label = sec.querySelector('.ob-stat-label');
+  var dots = [].slice.call(sec.querySelectorAll('.ob-stat-dots i'));
+  var title = sec.querySelector('.ob-title');
+  var current = 0;
+
+  function fmt(n, dec, unit){
+    return n.toFixed(dec) + (unit ? '<small>' + unit + '</small>' : '');
+  }
+
+  // Swap the big stat: old value slides up and out, new one slides up in and counts to its target.
+  function show(i){
+    if (i === current) return;
+    var dir = i > current ? 1 : -1;
+    current = i;
+    rows.forEach(function(r, k){ r.classList.toggle('is-active', k === i); });
+    dots.forEach(function(d, k){ d.classList.toggle('is-on', k === i); });
+
+    var d = rows[i].dataset, target = parseFloat(d.num), dec = +d.dec;
+    var old = win.querySelectorAll('.ob-stat-val');
+    old.forEach(function(o){
+      gsap.killTweensOf(o);
+      gsap.to(o, { yPercent: -110 * dir, duration: .55, ease: 'power3.in', onComplete: function(){ o.remove(); } });
+    });
+    var el = document.createElement('span');
+    el.className = 'ob-stat-val';
+    el.innerHTML = fmt(0, dec, d.unit);
+    win.appendChild(el);
+    var c = { v: 0 };
+    gsap.fromTo(el, { yPercent: 110 * dir }, { yPercent: 0, duration: .75, ease: 'power3.out', delay: .12 });
+    gsap.to(c, { v: target, duration: .9, ease: 'power2.out', delay: .12,
+      onUpdate: function(){ el.innerHTML = fmt(c.v, dec, d.unit); } });
+    gsap.fromTo(label, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .5, delay: .3, overwrite: true,
+      onStart: function(){ label.textContent = d.label; } });
+  }
+
+  rows.forEach(function(row, i){
+    ScrollTrigger.create({
+      trigger: row, start: 'top 55%', end: 'bottom 55%',
+      onToggle: function(self){ if (self.isActive) show(i); }
+    });
+    // hairline draws in as the row arrives
+    gsap.fromTo(row.querySelector('.ob-rule'), { scaleX: 0 }, {
+      scaleX: 1, duration: 1.2, ease: 'power3.inOut',
+      scrollTrigger: { trigger: row, start: 'top 85%', toggleActions: 'play none none reverse' }
+    });
+    gsap.from(row.querySelectorAll('.ob-row-head, p, .ob-rstat'), {
+      y: 26, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .08,
+      scrollTrigger: { trigger: row, start: 'top 80%', toggleActions: 'play none none reverse' }
+    });
+  });
+
+  // heading + lede rise in once
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+    var lines = title.querySelectorAll('.ov-line-in');
+    var st = { trigger: sec, start: 'top 75%', toggleActions: 'play none none reverse' };
+    gsap.from(lines, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .09, scrollTrigger: st });
+    gsap.from(sec.querySelectorAll('.ob-side .ov-eyebrow, .ob-lede, .ob-stat'), {
+      y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .1, delay: .15,
+      scrollTrigger: { trigger: sec, start: 'top 75%', toggleActions: 'play none none reverse' }
+    });
+    ScrollTrigger.refresh();
+  });
+})();
+</script>
+

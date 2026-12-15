@@ -1,0 +1,228 @@
+<!-- ============ 04 RITUAL: the Oval Hour, three signature serves (pinned, stepped) ============ -->
+<style>
+  .ot{position:relative;background:var(--lime);padding:var(--section-y) var(--gutter)}
+  .ot-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+  .ot-head .ov-h2{max-width:14ch}
+  .ot-intro{margin:0;max-width:340px;justify-self:end;color:var(--ink)}
+
+  /* stacked (default, mobile, reduced motion) */
+  .ot-frame,.ot-rail{display:none}
+  .ot-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .ot-serve{background:var(--white);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .ot-serve-photo{aspect-ratio:4/5;overflow:hidden}
+  .ot-serve-photo img{width:100%;height:100%;object-fit:cover}
+  .ot-body{padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:18px;flex:1}
+  .ot-count{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+  .ot-count b{color:var(--tang);font-weight:600}
+  .ot-name{margin:0;font-family:var(--ov-display);font-weight:700;color:var(--forest);font-size:clamp(26px,2.6vw,40px);line-height:1.02;letter-spacing:-.03em}
+  .ot-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .ot-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;line-height:1.45}
+  .ot-num{font-family:var(--ov-display);font-weight:700;font-size:13px;color:var(--forest);background:var(--lime);border-radius:999px;height:26px;display:grid;place-items:center;margin-top:-1px}
+  .ot-meta{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:16px 0 0;border-top:1.5px solid var(--forest-12)}
+  .ot-meta .ov-line{width:100%}
+  .ot-meta .ov-line-in{display:flex;flex-wrap:wrap;gap:8px}
+  .ot-meta .ov-line-in > span{font-size:14px;font-weight:600;color:var(--forest);background:var(--soft);border-radius:999px;padding:7px 13px}
+  .ot-meta .ov-line-in > span b{color:var(--tang);font-weight:600}
+
+  /* pinned stepped layout: desktop + motion only */
+  @media (min-width:861px){
+    html.ov-motion .ot{height:100vh;height:100svh;display:flex;flex-direction:column;padding-top:clamp(84px,12vh,120px);padding-bottom:clamp(24px,5vh,56px);overflow:hidden}
+    html.ov-motion .ot-head{margin-bottom:clamp(18px,3.5vh,40px);flex:none}
+    html.ov-motion .ot-head .ov-h2{font-size:clamp(28px,min(3.8vw,5.4vh),56px);max-width:none}
+    html.ov-motion .ot-stage{flex:1;min-height:0;display:grid;grid-template-columns:auto 64px minmax(0,560px);grid-template-rows:100%;gap:clamp(20px,3vw,48px);justify-content:center}
+    html.ov-motion .ot-frame{display:block;position:relative;height:100%;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--soft);box-shadow:var(--shadow)}
+    html.ov-motion .ot-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:clip-path,transform}
+    html.ov-motion .ot-frame img + img{clip-path:inset(100% 0 0 0)}
+    html.ov-motion .ot-rail{display:flex;position:relative;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 0}
+    html.ov-motion .ot-rail-track,html.ov-motion .ot-rail-fill{position:absolute;left:50%;top:24px;bottom:24px;width:2px;margin-left:-1px;border-radius:2px}
+    html.ov-motion .ot-rail-track{background:var(--forest-24)}
+    html.ov-motion .ot-rail-fill{background:var(--forest);transform-origin:50% 0;transform:scaleY(0)}
+    html.ov-motion .ot-panel{display:grid;grid-template-columns:minmax(0,1fr);align-self:center;background:var(--white);border-radius:28px;box-shadow:var(--shadow);max-height:100%}
+    html.ov-motion .ot-serve{grid-area:1/1;background:none;box-shadow:none;border-radius:0}
+    html.ov-motion .ot-serve-photo{display:none}
+    html.ov-motion .ot-body{padding:clamp(24px,3.6vh,44px) clamp(24px,2.8vw,44px);gap:clamp(12px,2.2vh,22px)}
+    html.ov-motion .ot-name{font-size:clamp(28px,min(3.2vw,5.4vh),48px)}
+    html.ov-motion .ot-steps{gap:clamp(6px,1.3vh,12px)}
+    html.ov-motion .ot-steps li{font-size:clamp(15px,2vh,17px)}
+    html.ov-motion .ot-serve:not(:first-child){pointer-events:none}
+  }
+  .ot-dot{
+    position:relative;z-index:1;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;padding:0;
+    background:var(--soft);color:var(--forest);font-family:var(--ov-display);font-weight:700;font-size:13px;
+    box-shadow:inset 0 0 0 1.5px var(--forest-24);transition:background .3s,color .3s,box-shadow .3s,transform .3s;
+  }
+  .ot-dot:hover{transform:scale(1.06)}
+  .ot-dot.is-on{background:var(--forest);color:var(--lime);box-shadow:none}
+  .ot-dot.is-now{background:var(--tang);color:var(--ink)}
+  .ot-dot:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+
+  @media (max-width:1100px){ .ot-panel{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:860px){
+    .ot-head{grid-template-columns:1fr}
+    .ot-intro{justify-self:start}
+    .ot-panel{grid-template-columns:1fr;gap:18px}
+    .ot-serve-photo{aspect-ratio:4/4.4}
+  }
+  @media (max-width:420px){
+    .ot-steps li{font-size:15.5px;grid-template-columns:30px minmax(0,1fr)}
+  }
+</style>
+
+<section id="ritual" class="ot" aria-labelledby="ot-title">
+  <div class="ot-head">
+    <div>
+      <p class="ov-eyebrow">The Oval Hour</p>
+      <h2 class="ov-h2" id="ot-title">Three glasses, one hour, <em>nothing</em> to sleep off.</h2>
+    </div>
+    <p class="ot-intro">Our signature serves need a glass, some ice and about two minutes. No shaker skills, no bar cart, no morning after.</p>
+  </div>
+
+  <div class="ot-stage">
+    <div class="ot-frame" aria-hidden="true">
+      <img src="assets/ritual-1.webp" alt="" width="934" height="1168" loading="lazy" decoding="async">
+      <img src="assets/ritual-2.webp" alt="" width="867" height="1300" loading="lazy" decoding="async">
+      <img src="assets/ritual-3.webp" alt="" width="866" height="1300" loading="lazy" decoding="async">
+    </div>
+
+    <div class="ot-rail" role="group" aria-label="Choose a serve">
+      <span class="ot-rail-track"></span><span class="ot-rail-fill"></span>
+      <button class="ot-dot is-on is-now" type="button" data-step="0" aria-label="Serve 01, Garden Tonic">01</button>
+      <button class="ot-dot" type="button" data-step="1" aria-label="Serve 02, Pink Hour Spritz">02</button>
+      <button class="ot-dot" type="button" data-step="2" aria-label="Serve 03, Juniper Sour">03</button>
+    </div>
+
+    <div class="ot-panel">
+      <article class="ot-serve">
+        <div class="ot-serve-photo"><img src="assets/ritual-1.webp" alt="A tall copa glass of sparkling tonic with lemon wheels and a rosemary sprig on a wooden bar" width="934" height="1168" loading="lazy" decoding="async"></div>
+        <div class="ot-body">
+          <div class="ot-count ot-t"><span class="ov-line"><span class="ov-line-in">Serve <b>01</b> / 03 · Oval Rosemary</span></span></div>
+          <h3 class="ot-name ot-t"><span class="ov-line"><span class="ov-line-in">Garden Tonic</span></span></h3>
+          <ol class="ot-steps">
+            <li><span class="ot-num">1</span><span class="ov-line ot-t"><span class="ov-line-in">Pack a copa glass to the brim with large, clear ice.</span></span></li>
+            <li><span class="ot-num">2</span><span class="ov-line ot-t"><span class="ov-line-in">Pour in 50 ml of Oval Rosemary.</span></span></li>
+            <li><span class="ot-num">3</span><span class="ov-line ot-t"><span class="ov-line-in">Top with 120 ml of cold tonic, poured slowly down a bar spoon.</span></span></li>
+            <li><span class="ot-num">4</span><span class="ov-line ot-t"><span class="ov-line-in">Twist a strip of lemon peel over the glass, then drop it in.</span></span></li>
+          </ol>
+          <p class="ot-meta ot-t"><span class="ov-line"><span class="ov-line-in"><span>Glass: <b>Copa</b></span> <span>Time: <b>2 min</b></span> <span>0.0% ABV</span></span></span></p>
+        </div>
+      </article>
+
+      <article class="ot-serve">
+        <div class="ot-serve-photo"><img src="assets/ritual-2.webp" alt="A pale orange spritz in a stemmed glass with a straw, on a sunny patio table beside lavender" width="867" height="1300" loading="lazy" decoding="async"></div>
+        <div class="ot-body">
+          <div class="ot-count ot-t"><span class="ov-line"><span class="ov-line-in">Serve <b>02</b> / 03 · Oval Grapefruit</span></span></div>
+          <h3 class="ot-name ot-t"><span class="ov-line"><span class="ov-line-in">Pink Hour Spritz</span></span></h3>
+          <ol class="ot-steps">
+            <li><span class="ot-num">1</span><span class="ov-line ot-t"><span class="ov-line-in">Fill a large wine glass two-thirds with ice.</span></span></li>
+            <li><span class="ot-num">2</span><span class="ov-line ot-t"><span class="ov-line-in">Add 50 ml of Oval Grapefruit and a squeeze of fresh pink grapefruit.</span></span></li>
+            <li><span class="ot-num">3</span><span class="ov-line ot-t"><span class="ov-line-in">Lengthen with 100 ml of soda water and stir once.</span></span></li>
+            <li><span class="ot-num">4</span><span class="ov-line ot-t"><span class="ov-line-in">Clap a sprig of thyme between your palms and tuck it in.</span></span></li>
+          </ol>
+          <p class="ot-meta ot-t"><span class="ov-line"><span class="ov-line-in"><span>Glass: <b>Wine glass</b></span> <span>Time: <b>2 min</b></span> <span>0.0% ABV</span></span></span></p>
+        </div>
+      </article>
+
+      <article class="ot-serve">
+        <div class="ot-serve-photo"><img src="assets/ritual-3.webp" alt="A frothy amber sour in a coupe with an orange wheel, standing on a pale stone table" width="866" height="1300" loading="lazy" decoding="async"></div>
+        <div class="ot-body">
+          <div class="ot-count ot-t"><span class="ov-line"><span class="ov-line-in">Serve <b>03</b> / 03 · Oval Juniper</span></span></div>
+          <h3 class="ot-name ot-t"><span class="ov-line"><span class="ov-line-in">Juniper Sour</span></span></h3>
+          <ol class="ot-steps">
+            <li><span class="ot-num">1</span><span class="ov-line ot-t"><span class="ov-line-in">Add 50 ml Oval Juniper, 25 ml lemon juice and 15 ml syrup to a shaker.</span></span></li>
+            <li><span class="ot-num">2</span><span class="ov-line ot-t"><span class="ov-line-in">Add 25 ml of aquafaba and shake hard, without ice, for 15 seconds.</span></span></li>
+            <li><span class="ot-num">3</span><span class="ov-line ot-t"><span class="ov-line-in">Add ice and shake again until the tin feels frosty.</span></span></li>
+            <li><span class="ot-num">4</span><span class="ov-line ot-t"><span class="ov-line-in">Double-strain into a chilled coupe and let the foam settle.</span></span></li>
+          </ol>
+          <p class="ot-meta ot-t"><span class="ov-line"><span class="ov-line-in"><span>Glass: <b>Coupe</b></span> <span>Time: <b>2 min</b></span> <span>0.0% ABV</span></span></span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  if (OV.reduce) return;
+
+  var sec = document.getElementById('ritual');
+  var frameImgs = sec.querySelectorAll('.ot-frame img');
+  var serves = sec.querySelectorAll('.ot-serve');
+  var dots = sec.querySelectorAll('.ot-dot');
+  var fill = sec.querySelector('.ot-rail-fill');
+  var title = sec.querySelector('.ov-h2');
+  var mm = gsap.matchMedia();
+
+  // the heading rises in once, at every size
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+    var lines = OV.lines(title);
+    gsap.from(lines, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .1,
+      scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
+    gsap.from(sec.querySelectorAll('.ot-head .ov-eyebrow, .ot-intro'), { y: 20, autoAlpha: 0, duration: .8, ease: 'power3.out', stagger: .12,
+      scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
+  });
+
+  // desktop: pinned, three stepped serves
+  mm.add('(min-width: 861px)', function(){
+    var groups = [].map.call(serves, function(s){ return s.querySelectorAll('.ot-t .ov-line-in, .ot-t.ov-line > .ov-line-in'); });
+    groups.forEach(function(g, i){ if (i) gsap.set(g, { yPercent: 115 }); });
+    // step badges sit outside the line masks, so they fade/pop instead of sliding
+    var nums = [].map.call(serves, function(s){ return s.querySelectorAll('.ot-num'); });
+    nums.forEach(function(n, i){ if (i) gsap.set(n, { autoAlpha: 0, scale: .4 }); });
+    gsap.set([].slice.call(frameImgs, 1), { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 });
+    gsap.set(fill, { scaleY: 0 });
+
+    var current = 0;
+    function mark(i){
+      if (i === current) return;
+      current = i;
+      dots.forEach(function(d, k){ d.classList.toggle('is-on', k <= i); d.classList.toggle('is-now', k === i); });
+      serves.forEach(function(s, k){ s.style.pointerEvents = k === i ? 'auto' : 'none'; });
+    }
+
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: sec, start: 'top top', end: '+=250%',
+        pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
+        snap: { snapTo: 'labels', duration: .6, delay: .05, ease: 'power2.inOut' },
+        onUpdate: function(self){ mark(Math.round(self.progress * 2)); }
+      }
+    });
+    tl.addLabel('s0', 0);
+    [1, 2].forEach(function(i){
+      var at = i - 1 + .15;
+      tl.to(groups[i - 1], { yPercent: -115, duration: .35, stagger: .03, ease: 'power2.in' }, at)
+        .fromTo(frameImgs[i], { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 },
+                { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: .7, ease: 'power2.inOut' }, at)
+        .fromTo(frameImgs[i - 1], { scale: 1 }, { scale: 1.06, duration: .7 }, at)
+        .to(nums[i - 1], { autoAlpha: 0, scale: .4, duration: .25, stagger: .03, ease: 'power2.in' }, at)
+        .fromTo(nums[i], { autoAlpha: 0, scale: .4 }, { autoAlpha: 1, scale: 1, duration: .35, stagger: .04, ease: 'back.out(2)', immediateRender: false }, at + .35)
+        .fromTo(groups[i], { yPercent: 115 }, { yPercent: 0, duration: .4, stagger: .03, ease: 'power3.out', immediateRender: false }, at + .3)
+        .addLabel('s' + i, i);
+    });
+    tl.to(fill, { scaleY: 1, duration: 2 }, 0);
+    tl.set({}, {}, 2);
+
+    function go(e){
+      var st = tl.scrollTrigger, i = +e.currentTarget.getAttribute('data-step');
+      var y = st.start + (st.end - st.start) * (i / 2);
+      if (OV.lenis) OV.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo(0, y);
+    }
+    dots.forEach(function(d){ d.addEventListener('click', go); });
+
+    return function(){
+      dots.forEach(function(d){ d.removeEventListener('click', go); });
+      serves.forEach(function(s){ s.style.pointerEvents = ''; });
+    };
+  });
+
+  // mobile: stacked cards, simple fade-ups
+  mm.add('(max-width: 860px)', function(){
+    serves.forEach(function(s){
+      gsap.from(s, { y: 48, autoAlpha: 0, duration: .9, ease: 'power3.out',
+        scrollTrigger: { trigger: s, start: 'top 88%', once: true } });
+    });
+  });
+})();
+</script>
+
